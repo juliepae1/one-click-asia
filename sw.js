@@ -1,5 +1,5 @@
 // ONE CLICK ASIA 오프라인 저장. ONE CLICK KOREA sw.mjs의 원칙(저장된 것 먼저, 버전마다 새 저장소)을 가져왔다.
-const CACHE = 'ocp-v1.0';
+const CACHE = 'ocp-v1.1';
 const CORE = ["./","./index.html","./app.js","./app.css","./guide.json","./manifest.webmanifest","./img/cover.jpg","./img/poster.jpg","./icons/icon-192.png","./icons/icon-512.png"];
 const PICS = []; // 사진은 앱이 준비된 뒤 천천히 저장한다
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
